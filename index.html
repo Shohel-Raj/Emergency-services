@@ -35,7 +35,7 @@
       <div class="flex items-center space-x-3 sm:space-x-4 flex-wrap sm:flex-nowrap justify-center">
         <!-- Heart Counter -->
         <div class="flex items-center space-x-1 px-3 py-1 rounded-full bg-[#41FF6B1A]">
-          <span class="text-black font-medium">0</span>
+          <span id="fav-value" class="text-black font-medium">0</span>
           <span class="text-red-500">❤</span>
         </div>
 
@@ -46,9 +46,10 @@
         </div>
 
         <!-- Copy Button -->
-        <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-1.5 rounded-full font-medium">
-          2 Copy
-        </button>
+        <div  class="bg-green-600 hover:bg-green-700 text-white px-4 py-1.5 rounded-full font-medium">
+          <span id="copyCount">2</span> <span>Copy</span>
+         
+        </>
       </div>
     </header>
   </div>
