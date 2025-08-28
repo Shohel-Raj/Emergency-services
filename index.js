@@ -54,7 +54,7 @@ cardContainer.addEventListener("click", function (e) {
     const avaiableCoin = Number(callCoin.innerText);
 
     if (avaiableCoin < 20) {
-      alert("no value added");
+      alert("insufficient Ballance");
     } else {
       alert("Calling " + title + " " + number + " ... 📞");
       callCoin.innerText = avaiableCoin - 20;
