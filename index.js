@@ -6,8 +6,7 @@ const callCoin = document.getElementById("callCoin");
 const callList = document.getElementById("callList");
 const clearHistory = document.getElementById("Clear");
 
-
-//  function for getting time 
+//  function for getting time
 function getCurrentTime12Hour() {
   const now = new Date();
 
@@ -19,7 +18,6 @@ function getCurrentTime12Hour() {
   hours = hours % 12 || 12; // convert 0 -> 12 for midnight
   return `${hours}:${minutes}:${seconds} ${ampm}`;
 }
-
 
 // Event delegation
 cardContainer.addEventListener("click", function (e) {
@@ -44,7 +42,7 @@ cardContainer.addEventListener("click", function (e) {
   if (e.target.closest("#heart")) {
     const avaiablefav = Number(favCountValue.innerText);
     const updateVAluefav = avaiablefav + 1;
-    alert("heart");
+    alert("Added to Favourite List");
     favCountValue.innerText = updateVAluefav;
   }
 
@@ -58,24 +56,30 @@ cardContainer.addEventListener("click", function (e) {
     if (avaiableCoin < 20) {
       alert("no value added");
     } else {
-      alert("Calling " + number + " ... 📞");
+      alert("Calling " + title + " " + number + " ... 📞");
       callCoin.innerText = avaiableCoin - 20;
       const newCard = document.createElement("div");
 
       newCard.innerHTML = `
         <div class="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
       <div>
-        <h3 class="text-sm font-semibold text-gray-800">${title}</h3>
+        <h3 class="text-sm mb-2 font-semibold text-gray-800">${title}</h3>
         <p class="text-xs text-gray-600">${number}</p>
       </div>
       <span class="text-xs text-gray-500">${getCurrentTime12Hour()}</span>
     </div>
         `;
-        callList.appendChild(newCard)
+      callList.appendChild(newCard);
     }
   }
 });
 
-clearHistory.addEventListener("click", function(e){
-    callList.innerHTML =``
-})
+// if clear button click
+
+clearHistory.addEventListener("click", function (e) {
+  const newCard = document.createElement("div");
+  callList.innerHTML = `
+    
+    
+    `;
+});
