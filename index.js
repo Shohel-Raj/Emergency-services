@@ -2,6 +2,7 @@
   const cardContainer = document.getElementById("card");
   const copyCountValue= document.getElementById("copyCount")
   const favCountValue= document.getElementById("fav-value")
+  const callCoin  = document.getElementById("callCoin")
 
   // Event delegation
   cardContainer.addEventListener("click", function (e) {
@@ -35,7 +36,14 @@
     if (e.target.closest("#call")) {
       const card = e.target.closest("div.bg-white.shadow");
       const number = card.querySelector("h3").innerText;
+      const avaiableCoin = Number(callCoin.innerText)
+      if(avaiableCoin<20){
+        alert("no value added")
+      }else{
+        alert("Calling " + number + " ... 📞");
+        callCoin.innerText= avaiableCoin-20;
+      }
 
-      alert("Calling " + number + " ... 📞");
+      
     }
   });
